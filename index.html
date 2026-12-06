@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pocketwise – Budget &amp; Money Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="orb orb-a" aria-hidden="true"></div>
+  <div class="orb orb-b" aria-hidden="true"></div>
+
+  <!-- LOGIN -->
+  <main id="login-view" class="center">
+    <form id="login-form" class="glass login-card" novalidate>
+      <h1>Pocketwise</h1>
+      <p class="muted">Sign in to see where your money goes.</p>
+
+      <label for="email">Email</label>
+      <input id="email" type="email" placeholder="you@example.com" autocomplete="email">
+
+      <label for="password">Password</label>
+      <div class="pw-wrap">
+        <input id="password" type="password" placeholder="At least 6 characters" autocomplete="current-password">
+        <button type="button" id="toggle-pw" class="link">Show</button>
+      </div>
+
+      <p id="login-error" class="error" role="alert"></p>
+      <button class="btn primary" type="submit">Sign in</button>
+      <button type="button" id="forgot-btn" class="link">Forgot password?</button>
+      <p class="muted small">Demo: any valid email and a password of 6+ characters.</p>
+    </form>
+  </main>
+
+  <!-- DASHBOARD -->
+  <div id="app-view" class="app" hidden>
+    <header class="topbar">
+      <div>
+        <h2 id="greeting">Hello</h2>
+        <p class="muted" id="month-label"></p>
+      </div>
+      <div class="actions">
+        <button class="btn ghost" id="budget-btn">Set monthly budget</button>
+        <button class="btn ghost" id="logout-btn">Log out</button>
+      </div>
+    </header>
+
+    <section class="summary">
+      <article class="glass stat">
+        <span class="muted">Balance</span>
+        <strong id="balance">0</strong>
+      </article>
+      <article class="glass stat">
+        <span class="muted">Income</span>
+        <strong id="total-income" class="pos">0</strong>
+      </article>
+      <article class="glass stat">
+        <span class="muted">Spent</span>
+        <strong id="total-expense" class="neg">0</strong>
+      </article>
+    </section>
+
+    <section class="glass budget">
+      <div class="row">
+        <h3>Monthly budget</h3>
+        <span id="budget-text" class="muted">No budget set</span>
+      </div>
+      <div class="track"><div id="budget-bar" class="fill"></div></div>
+    </section>
+
+    <section class="columns">
+      <article class="glass panel">
+        <div class="row">
+          <h3>Income</h3>
+          <button class="btn primary small-btn" id="add-income">Add income</button>
+        </div>
+        <ul id="income-list" class="entries"></ul>
+      </article>
+
+      <article class="glass panel">
+        <div class="row">
+          <h3>Expenses</h3>
+          <button class="btn primary small-btn" id="add-expense">Add expense</button>
+        </div>
+        <ul id="expense-list" class="entries"></ul>
+      </article>
+    </section>
+
+    <section class="glass panel">
+      <h3>Spending by category</h3>
+      <div id="categories" class="cats"></div>
+    </section>
+  </div>
+
+  <!-- POP-UPS -->
+  <dialog id="entry-dialog" class="glass modal">
+    <form id="entry-form" novalidate>
+      <h3 id="entry-title">Add entry</h3>
+      <label for="entry-desc">Description</label>
+      <input id="entry-desc" type="text" placeholder="e.g. Groceries">
+      <label for="entry-amount">Amount</label>
+      <input id="entry-amount" type="number" min="0" step="0.01" placeholder="0.00" inputmode="decimal">
+      <label for="entry-cat">Category</label>
+      <select id="entry-cat"></select>
+      <label for="entry-date">Date</label>
+      <input id="entry-date" type="date">
+      <p id="entry-error" class="error" role="alert"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn ghost" data-close>Cancel</button>
+        <button type="submit" class="btn primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="budget-dialog" class="glass modal">
+    <form id="budget-form" novalidate>
+      <h3>Monthly budget</h3>
+      <p class="muted">The most you plan to spend this month.</p>
+      <label for="budget-input">Amount</label>
+      <input id="budget-input" type="number" min="0" step="0.01" placeholder="0.00" inputmode="decimal">
+      <p id="budget-error" class="error" role="alert"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn ghost" data-close>Cancel</button>
+        <button type="submit" class="btn primary">Save budget</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="forgot-dialog" class="glass modal">
+    <form id="forgot-form" novalidate>
+      <h3>Reset your password</h3>
+      <p class="muted">Enter your email and we'll send a reset link.</p>
+      <label for="forgot-email">Email</label>
+      <input id="forgot-email" type="email" placeholder="you@example.com">
+      <p id="forgot-error" class="error" role="alert"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn ghost" data-close>Cancel</button>
+        <button type="submit" class="btn primary">Send reset link</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="confirm-dialog" class="glass modal">
+    <h3 id="confirm-title">Are you sure?</h3>
+    <p id="confirm-text" class="muted"></p>
+    <div class="modal-actions">
+      <button type="button" class="btn ghost" data-close>Keep it</button>
+      <button type="button" class="btn danger" id="confirm-yes">Confirm</button>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
